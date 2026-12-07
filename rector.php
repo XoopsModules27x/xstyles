@@ -15,6 +15,7 @@ declare(strict_types=1);
  * @license   GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
 use Xoops\Rector\Set\XoopsSetList;
@@ -54,6 +55,8 @@ return RectorConfig::configure()
         __DIR__ . '/vendor',
         __DIR__ . '/language',
         __DIR__ . '/templates',
+        // XOOPS standard one-line file guard: defined('XOOPS_ROOT_PATH') || exit(...);
+        InlineIfToExplicitIfRector::class,
         // Core doubles must retain the signatures and stub methods of the APIs under test.
         \Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [__DIR__ . '/tests'],
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector::class => [__DIR__ . '/tests'],
